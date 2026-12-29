@@ -1,0 +1,12 @@
+{
+  "name": "household-shopping-agent",
+  "version": "0.1.0",
+  "description": "סוכן AI לניהול רשימת קניות משפחתית (Gmail, Google Sheets, Telegram, Gemini)",
+  "scripts": {
+    "test": "node --test",
+    "eval": "node evals/grader.js",
+    "backlog": "node scripts/render_backlog.js",
+    "issues:dry": "node scripts/create_issues.js --dry-run"
+  },
+  "license": "MIT"
+}

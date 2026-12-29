@@ -1,0 +1,193 @@
+{
+  "milestones": [
+    { "title": "v1 core", "description": "גיליון, נרמול, מיזוג וקלט טקסט מכל הערוצים" },
+    { "title": "v2 agent", "description": "מתכונים, קול ותמונה עם Gemini, טלגרם, הקשחה ו-Evals" },
+    { "title": "v3 deploy", "description": "Deployment: ייבנה בשיעור הבא" }
+  ],
+  "tickets": [
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "ליצור גיליון עם ארבעה טאבים",
+      "why": "SPEC §9 (זיכרון), architecture.md §3",
+      "done_when": ["הטאבים: רשימת קניות, קטלוג, יומן, הוספה מהירה, עם העמודות לפי architecture.md §3", "הגיליון משותף לשני המשתמשים ולא לאף אחד אחר"],
+      "test": "בדיקה ידנית (tests/README.md, E2E-0)",
+      "out_of_scope": "קוד Apps Script"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature", "test"], "initial_code": true,
+      "title": "פרסור שורת פריט וטקסט חופשי",
+      "why": "SPEC §2 J1",
+      "done_when": ["`חלב`, `2 חלב`, `גבינה 3`, `1.5 ק\"ג קמח` מתפרסרים נכון", "פיצול לפי פסיקים ושורות"],
+      "test": "tests/normalize.test.js",
+      "out_of_scope": "שפות אחרות"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature", "test"], "initial_code": true,
+      "title": "מיזוג פריטים ברשימה",
+      "why": "SPEC §9 כלל 4",
+      "done_when": ["אותו שם ויחידה: כמויות מתחברות", "יחידות שונות: שורות נפרדות", "הרשימה המקורית לא משתנה"],
+      "test": "tests/normalize.test.js",
+      "out_of_scope": "המרה בין יחידות"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "קטלוג כינויים מהגיליון משמש את הנרמול",
+      "why": "SPEC §9 שכבה 'נלמד'",
+      "done_when": ["כינוי שנוסף בטאב קטלוג משפיע על ההודעה הבאה", "תיקון ידני בקטלוג גובר על נרמול אוטומטי"],
+      "test": "tests/normalize.test.js (מקרה חדש) ובדיקה ידנית",
+      "out_of_scope": "למידה אוטומטית של כינויים"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": true,
+      "title": "handleMessage: הרשאה, כפילות, חילוץ, אימות, מיזוג",
+      "why": "SPEC §7 בדיקות 2, 3, 6, 7",
+      "done_when": ["שולח לא מורשה נרשם ביומן ולא משנה דבר", "אותו מזהה הודעה לא מעובד פעמיים", "שם ארוך מדי מסומן needs_check"],
+      "test": "tests/agent.test.js, עם מודל ואחסון מדומים",
+      "out_of_scope": "חיבור ל-Apps Script אמיתי (#6)"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "חיבור הקוד ל-Apps Script ואחסון בגיליון",
+      "why": "architecture.md §6",
+      "done_when": ["store אמיתי מבוסס SpreadsheetApp מממש את הממשק שבבדיקות", "הקוד מ-src/ רץ ב-Apps Script"],
+      "test": "בדיקה ידנית E2E-1 (tests/README.md)",
+      "out_of_scope": "ערוצי קלט (#7 ואילך)"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "טריגר Gmail: קריאת הודעות עם תווית ומשלוח ל-handleMessage",
+      "why": "SPEC §7 בדיקה 1",
+      "done_when": ["מייל ממען מורשה מופיע ברשימה תוך 5 דקות", "הודעה שטופלה מסומנת ולא נקראת שוב"],
+      "test": "בדיקה ידנית E2E-2",
+      "out_of_scope": "קבצים מצורפים (#17)"
+    },
+    {
+      "milestone": "v1 core", "labels": ["security"], "initial_code": false,
+      "title": "רשימת שולחים ומזהי צ'אט מורשים מ-Script Properties",
+      "why": "architecture.md §7",
+      "done_when": ["הכתובות והמזהים לא מופיעים בקוד או בריפו", "שינוי הרשימה לא דורש שינוי קוד"],
+      "test": "tests/agent.test.js (קיים) ו-grep על הריפו",
+      "out_of_scope": "ניהול הרשאות מתקדם"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "טאב 'הוספה מהירה': עיבוד שורות והעברה לרשימה",
+      "why": "SPEC §7 בדיקה 4",
+      "done_when": ["הקלדת פריט בטאב מעבירה אותו לרשימה תוך דקה", "התא מתרוקן אחרי עיבוד", "אין עיבוד כפול"],
+      "test": "בדיקה ידנית E2E-3",
+      "out_of_scope": "תיקון פריט קיים"
+    },
+    {
+      "milestone": "v1 core", "labels": ["feature"], "initial_code": false,
+      "title": "ארכוב שבועי של פריטים שנקנו (J3)",
+      "why": "SPEC §2 J3",
+      "done_when": ["פריט בסטטוס bought מעל 7 ימים עובר לטאב ארכיון", "פריטים אחרים לא נוגעים"],
+      "test": "בדיקה ידנית E2E-4 ובדיקת יחידה לפונקציית הבחירה",
+      "out_of_scope": "דוחות"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature", "ai"], "initial_code": false,
+      "title": "פרומפט וסכמת JSON לחילוץ מרכיבים ממתכון (Gemini)",
+      "why": "SPEC §2 J2, architecture.md §4",
+      "done_when": ["הפלט הוא מערך של {name, qty, unit} בלבד", "מתכון לדוגמה מחזיר את המרכיבים ולא פריטים אחרים"],
+      "test": "evals/cases.json דרך npm run eval",
+      "out_of_scope": "תמונות וקול (#16, #17)"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["security", "ai"], "initial_code": true,
+      "title": "אימות פלט המודל מול הסכמה לפני כתיבה",
+      "why": "SPEC §10",
+      "done_when": ["שדות לא מוכרים נזרקים", "פריטים פגומים נדחים ונספרים", "מקסימום 50 פריטים להודעה"],
+      "test": "tests/agent.test.js",
+      "out_of_scope": "שיפוט ניסוח"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["eval"], "initial_code": false,
+      "title": "הרצת Eval ראשונה עם Gemini אמיתי ורישום ב-history.csv",
+      "why": "SPEC §7 בדיקה 9",
+      "done_when": ["נוצר predictions.json מהרצה אמיתית על 6 המקרים", "F1 ממוצע מתועד ב-evals/history.csv עם --record", "אם F1 מתחת ל-0.85: נפתח Issue לשיפור הפרומפט"],
+      "test": "npm run eval -- --record",
+      "out_of_scope": "הרחבת הסט (#14)"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["eval"], "initial_code": false,
+      "title": "להרחיב את סט ה-Eval ל-20 מקרים ו-3 הרצות לכל מקרה",
+      "why": "שקופית 20: להתחיל ב-10 מקרים אמיתיים ולגדול",
+      "done_when": ["20 מקרים, חלקם ממתכונים אמיתיים של בני הבית", "כל מקרה רץ 3 פעמים ומדווח שיעור הצלחה", "יש מקרה לכל כשל שהתגלה בפועל"],
+      "test": "npm run eval",
+      "out_of_scope": "שופט מודל לניסוח"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature"], "initial_code": false,
+      "title": "בוט טלגרם: webhook, קבלת טקסט ואישור",
+      "why": "SPEC §7 בדיקה 5",
+      "done_when": ["הודעת טקסט נכנסת לרשימה", "מתקבל אישור קצר תוך דקה", "הודעה ממזהה צ'אט לא מורשה לא מקבלת תשובה"],
+      "test": "בדיקה ידנית E2E-5",
+      "out_of_scope": "קול ותמונה"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature", "ai"], "initial_code": false,
+      "title": "טלגרם: הודעות קוליות",
+      "why": "SPEC §2 J2",
+      "done_when": ["הודעה קולית עם רשימת פריטים נכנסת לרשימה", "קובץ מעל 5 MB נדחה עם הודעה", "ההקלטה לא נשמרת אחרי העיבוד"],
+      "test": "evals (מקרים קוליים) ובדיקה ידנית",
+      "out_of_scope": "תרגום שפות"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature", "ai"], "initial_code": false,
+      "title": "טלגרם: תמונות של מתכון או רשימה כתובה",
+      "why": "SPEC §2 J2",
+      "done_when": ["תמונת מתכון מחזירה את המרכיבים", "תמונה לא קריאה: פריט needs_check והודעה למשתמש", "התמונה לא נשמרת אחרי העיבוד"],
+      "test": "evals (מקרי תמונה) ובדיקה ידנית",
+      "out_of_scope": "OCR מקומי"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature"], "initial_code": true,
+      "title": "מכסה נגמרה או כשל במודל: מצב ממתין ועיבוד חוזר",
+      "why": "SPEC §6, §7 בדיקה 11",
+      "done_when": ["הקלט נשמר כ-pending ולא נאבד", "הרצה הבאה מעבדת אותו", "המשתמש מקבל הודעה"],
+      "test": "tests/agent.test.js",
+      "out_of_scope": "תור עדיפויות"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature"], "initial_code": true,
+      "title": "סימון needs_check והודעה למשתמש",
+      "why": "SPEC §10",
+      "done_when": ["פריט חריג נכנס ומסומן", "ההודעה למשתמש מציינת כמה פריטים לבדיקה"],
+      "test": "tests/agent.test.js",
+      "out_of_scope": "תיקון אוטומטי"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["feature", "security"], "initial_code": false,
+      "title": "מונה קריאות Gemini יומי לכל משתמש",
+      "why": "SPEC §6, architecture.md §5",
+      "done_when": ["אחרי 30 קריאות ביום הקלט נשמר pending", "המונה מתאפס בחצות", "התקרה נמוכה ממכסת השירות המאומתת"],
+      "test": "tests/agent.test.js (מקרה חדש)",
+      "out_of_scope": "חיוב"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["eval", "process"], "initial_code": false,
+      "title": "סקריפט להפקת predictions.json והוספת שלב Eval לשער ה-CI",
+      "why": "שקופית 26: שלושה מספרים לכל PR",
+      "done_when": ["סקריפט מריץ את החילוץ על cases.json ושומר predictions.json", "ב-CI: שלב Eval רץ כשיש מפתח, ונכשל מתחת לסף", "המספרים מודבקים ב-PR"],
+      "test": ".github/workflows/ci.yml על PR בדיקה",
+      "out_of_scope": "פריסה (v3)"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["test"], "initial_code": false,
+      "title": "ריצת בדיקות הקבלה 1-13 ותיעוד תוצאות",
+      "why": "SPEC §7",
+      "done_when": ["כל 13 הבדיקות הורצו ותוצאתן רשומה ב-PR", "כשל נפתח כ-Issue עם התווית bug"],
+      "test": "SPEC §7",
+      "out_of_scope": "בדיקות עומס"
+    },
+    {
+      "milestone": "v2 agent", "labels": ["security"], "initial_code": false,
+      "title": "סריקת סודות בריפו ובהיסטוריה",
+      "why": "SPEC §7 בדיקה 13, architecture.md §7",
+      "done_when": ["חיפוש מפתחות וכתובות בכל ה-Commits: אין תוצאות", ".env.example קיים וללא ערכים"],
+      "test": "grep על כל ההיסטוריה",
+      "out_of_scope": "ניהול סודות מתקדם"
+    }
+  ]
+}
