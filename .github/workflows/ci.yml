@@ -1,0 +1,24 @@
+name: gate
+
+# השער: כל Pull Request חייב לעבור בדיקות לפני מיזוג. אדום = לא ממזגים.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit + integration tests (model mocked)
+        run: npm test
+      - name: Secrets scan (keys and tokens must not be in the repo)
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z_-]{20,}|[0-9]{8,10}:[A-Za-z0-9_-]{30,}" --exclude-dir=.git --exclude-dir=node_modules .; then
+            echo "Possible secret found"; exit 1
+          fi
+      # שלב Eval ייווסף עם Issue "סקריפט להפקת predictions.json": רץ כשיש מפתח, ונכשל מתחת לסף F1.
