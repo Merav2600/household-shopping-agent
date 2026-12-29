@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.key
+.clasprc.json
+evals/predictions.json
+.DS_Store
