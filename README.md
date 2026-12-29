@@ -25,4 +25,4 @@ npm run backlog  # מרנדר מחדש את docs/BACKLOG.md מ-tickets.json
 דורש Node 20 ומעלה. אין תלויות חיצוניות.
 
 ## לוח הפרויקט
-GitHub Project: _להוסיף קישור לאחר היצירה_
+GitHub Project: https://github.com/users/Merav2600/projects/1
